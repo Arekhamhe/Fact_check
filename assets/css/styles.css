@@ -1,0 +1,81 @@
+:root {
+  --brand-primary: #0d6efd;
+  --brand-accent: #5a3ef2;
+  --text-muted: #6c757d;
+  /* Surface tokens (light) */
+  --fc-surface: #ffffff;
+  --fc-surface-soft: #f8f9fa;
+  --fc-border: rgba(0,0,0,0.12);
+  --fc-hero-grad-start: #eef4ff;
+  --fc-hero-grad-end: #ffffff;
+}
+
+/* Base */
+body { background-color: #fff; }
+.hero-bg { background: radial-gradient(1200px 400px at 20% 0%, var(--fc-hero-grad-start) 0%, var(--fc-hero-grad-end) 60%); }
+
+.navbar .navbar-brand { letter-spacing: 0.3px; }
+
+/* Cards and categories */
+.category-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.category-card:hover { transform: translateY(-2px); box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.08); }
+
+.search-form .input-group .form-control { border-left: none; }
+.search-form .input-group .input-group-text { border-right: none; }
+
+/* Verdict badges */
+.badge-verdict { font-weight: 600; letter-spacing: 0.2px; }
+.badge-verdict-true { background-color: #d1e7dd; color: #0f5132; }
+.badge-verdict-false { background-color: #f8d7da; color: #842029; }
+.badge-verdict-misleading { background-color: #fff3cd; color: #664d03; }
+.badge-verdict-unverified { background-color: #e2e3e5; color: #343a40; }
+.badge-verdict-satire { background-color: #cff4fc; color: #055160; }
+
+/* Fact-check card */
+.check-card { position: relative; }
+.check-card .verdict-pin { position: absolute; top: 12px; right: 12px; }
+.check-card .card-title { margin-right: 120px; }
+
+/* Active filter chips */
+.verdict-chip { cursor: pointer; user-select: none; }
+.verdict-chip.active { outline: 2px solid var(--brand-primary); }
+
+/* Footer */
+footer a { color: var(--brand-primary); }
+
+/* Responsive tweaks */
+@media (max-width: 576px) {
+  .search-form .input-group.input-group-lg { font-size: 1rem; }
+}
+
+/* Dark theme overrides using Bootstrap 5.3 theming */
+[data-bs-theme="dark"] {
+  /* Surface tokens (dark) */
+  --fc-surface: #12161d;
+  --fc-surface-soft: #0e131a;
+  --fc-border: rgba(255,255,255,0.15);
+  --fc-hero-grad-start: #0f1a29;
+  --fc-hero-grad-end: #0b0f14;
+}
+[data-bs-theme="dark"] body { background-color: var(--fc-surface-soft); }
+[data-bs-theme="dark"] .hero-bg { background: radial-gradient(1200px 400px at 20% 0%, var(--fc-hero-grad-start) 0%, var(--fc-hero-grad-end) 60%); }
+[data-bs-theme="dark"] .category-card:hover { box-shadow: 0 0.5rem 1rem rgba(255,255,255,0.05); }
+[data-bs-theme="dark"] footer a { color: #9ec1ff; }
+
+/* Make "white" surfaces adapt in dark mode without changing markup */
+[data-bs-theme="dark"] .bg-white { background-color: var(--fc-surface) !important; }
+[data-bs-theme="dark"] .bg-light { background-color: var(--fc-surface-soft) !important; }
+[data-bs-theme="dark"] .border, [data-bs-theme="dark"] .card, [data-bs-theme="dark"] .input-group-text { border-color: var(--fc-border) !important; }
+[data-bs-theme="dark"] .border-top, [data-bs-theme="dark"] .border-bottom { border-color: var(--fc-border) !important; }
+[data-bs-theme="dark"] .card { background-color: var(--fc-surface) !important; }
+[data-bs-theme="dark"] .navbar.bg-body-tertiary { background-color: var(--fc-surface) !important; border-bottom-color: var(--fc-border) !important; }
+[data-bs-theme="dark"] .shadow-sm { box-shadow: 0 .5rem 1rem rgba(0,0,0,0.35) !important; }
+[data-bs-theme="dark"] .list-group-item { background-color: var(--fc-surface) !important; border-color: var(--fc-border) !important; }
+[data-bs-theme="dark"] .list-group-flush > .list-group-item { background-color: var(--fc-surface) !important; }
+[data-bs-theme="dark"] .modal-content, [data-bs-theme="dark"] .offcanvas, [data-bs-theme="dark"] .toast { background-color: var(--fc-surface) !important; border-color: var(--fc-border) !important; }
+[data-bs-theme="dark"] .toast-header { background-color: var(--fc-surface-soft) !important; border-bottom-color: var(--fc-border) !important; }
+[data-bs-theme="dark"] .form-control, [data-bs-theme="dark"] .form-select { background-color: var(--fc-surface) !important; color: var(--bs-body-color) !important; border-color: var(--fc-border) !important; }
+[data-bs-theme="dark"] .form-control::placeholder { color: #93a2b3 !important; }
+[data-bs-theme="dark"] .navbar-toggler { border-color: var(--fc-border) !important; }
+[data-bs-theme="dark"] .category-card:hover { box-shadow: 0 0.5rem 1rem rgba(255,255,255,0.05); }
+[data-bs-theme="dark"] footer a { color: #9ec1ff; }

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FACTCHECK.COM — Verify facts, fight fake content</title>
+    <meta name="description" content="FACTCHECK.COM demo: verify the factual accuracy of news, adverts, portals, regulations, politics, health, education and technology.">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link href="assets/css/styles.css" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">FACTCHECK.COM</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
+            <li class="nav-item"><a class="nav-link" href="#verify">Verify</a></li>
+            <li class="nav-item"><a class="nav-link" href="#submit">Submit claim</a></li>
+            <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+            <li class="nav-item"><a class="nav-link" data-bs-toggle="offcanvas" href="#aboutCanvas">About</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero / Verify -->
+    <section id="hero" class="py-5 bg-light border-bottom">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <h1 class="display-6 fw-bold">Fight misinformation. Verify before you share.</h1>
+            <p class="lead text-secondary">Fact-checking is the process of investigating an issue to verify the facts. Use this demo to assess claims, headlines, URLs, ads, portals, regulations, politics, health, education and technology stories.</p>
+            <div class="input-group input-group-lg mt-3" id="verify">
+              <input type="text" id="inputClaimOrUrl" class="form-control" placeholder="Paste a headline, claim or URL (e.g. https://example.news/story)" aria-label="Claim or URL">
+              <button class="btn btn-primary" id="btnCheck"><i class="bi bi-search"></i> Check now</button>
+            </div>
+            <div class="mt-2">
+              <small class="text-muted">Try examples:</small>
+              <div class="d-flex flex-wrap gap-2 mt-1" id="examples"></div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="p-4 bg-white border rounded-3 shadow-sm">
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-shield-check text-success fs-3 me-2"></i>
+                <h2 class="h5 mb-0">What we check</h2>
+              </div>
+              <ul class="list-unstyled small mb-0">
+                <li><i class="bi bi-dot"></i> Public news & stories</li>
+                <li><i class="bi bi-dot"></i> Adverts for products & services</li>
+                <li><i class="bi bi-dot"></i> Online registration portals</li>
+                <li><i class="bi bi-dot"></i> Government regulations & programmes</li>
+                <li><i class="bi bi-dot"></i> Political information</li>
+                <li><i class="bi bi-dot"></i> Health, education & technology info</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Fact-Checks -->
+    <section id="checks" class="py-5 bg-light">
+      <div class="container">
+        <div class="d-flex align-items-baseline justify-content-between mb-3">
+          <h2 class="h3 fw-bold">Featured Fact-Checks</h2>
+          <div class="d-flex gap-2 align-items-center">
+            <label for="verdictSelect" class="form-label mb-0 me-2">Verdict</label>
+            <select id="verdictSelect" class="form-select form-select-sm" style="max-width: 180px;">
+              <option value="All" selected>All</option>
+              <option value="True">True</option>
+              <option value="False">False</option>
+              <option value="Misleading">Misleading</option>
+              <option value="Unverified">Unverified</option>
+              <option value="Satire">Parody</option>
+            </select>
+            <button class="btn btn-outline-secondary btn-sm ms-2" id="resetFiltersBtn"><i class="bi bi-x-circle"></i> Reset</button>
+          </div>
+        </div>
+        <div id="cardsContainer" class="row g-3"></div>
+        <div id="noResults" class="d-none text-center py-4">
+          <p class="text-muted">No results match your filter. Try another verdict or reset.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="container my-4" hidden>
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="h5 mb-0">Assessment result</h3>
+            <span id="verdictBadge" class="badge rounded-pill text-bg-secondary">Pending</span>
+          </div>
+          <p class="mb-2" id="resultSummary" class="text-secondary"></p>
+          <div class="row g-3">
+            <div class="col-lg-8">
+              <h4 class="h6">Findings</h4>
+              <ul id="issuesList" class="list-group list-group-flush"></ul>
+            </div>
+            <div class="col-lg-4">
+              <h4 class="h6">Domain & context</h4>
+              <div id="domainCard" class="border rounded-3 p-3 small bg-light"></div>
+              <div class="mt-3">
+                <button id="btnSaveCheck" class="btn btn-outline-secondary btn-sm"><i class="bi bi-bookmark"></i> Save</button>
+                <button id="btnCopyCheck" class="btn btn-outline-secondary btn-sm"><i class="bi bi-clipboard"></i> Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-3">
+        <h4 class="h6">Your saved checks</h4>
+        <div id="savedChecks" class="row g-3"></div>
+      </div>
+    </section>
+
+    <!-- Categories we fight -->
+    <section id="categories" class="container py-5">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">We verify and fight fake content</h2>
+        <p class="text-secondary">Including wrong context, imposters, fake sites, fake info, manipulated and parody content.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 category-card">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-2"><i class="bi bi-clock-history text-primary me-2 fs-4"></i><h3 class="h6 mb-0">Authentic material, wrong context</h3></div>
+              <p class="small text-secondary">Real content misused, outdated, or presented in misleading timelines.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 category-card">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-2"><i class="bi bi-ui-checks-grid text-primary me-2 fs-4"></i><h3 class="h6 mb-0">Imposter news sites</h3></div>
+              <p class="small text-secondary">Sites designed to look like trusted brands to deceive readers.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 category-card">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-2"><i class="bi bi-exclamation-octagon text-primary me-2 fs-4"></i><h3 class="h6 mb-0">Fake news sites</h3></div>
+              <p class="small text-secondary">Domains that routinely publish fabricated or unverified stories.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 category-card">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-2"><i class="bi bi-info-circle text-primary me-2 fs-4"></i><h3 class="h6 mb-0">Fake information</h3></div>
+              <p class="small text-secondary">Claims lacking credible sources, data or corroboration across outlets.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 category-card">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-2"><i class="bi bi-sliders2 text-primary me-2 fs-4"></i><h3 class="h6 mb-0">Manipulated content</h3></div>
+              <p class="small text-secondary">Edited media and AI-generated assets used to mislead audiences.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 category-card">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-2"><i class="bi bi-emoji-laughing text-primary me-2 fs-4"></i><h3 class="h6 mb-0">Parody content</h3></div>
+              <p class="small text-secondary">Satire or jokes misread as real news without clear labeling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="py-5 bg-light border-top">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-4">
+            <h2 class="fw-bold">How it works</h2>
+            <p class="text-secondary">This demo performs quick heuristic checks. It does not replace professional verification, but illustrates a workflow.</p>
+          </div>
+          <div class="col-lg-8">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 h-100 bg-white">
+                  <div class="d-flex align-items-center mb-2"><i class="bi bi-search fs-4 text-primary me-2"></i><strong>1. Input claim or URL</strong></div>
+                  <p class="small text-secondary mb-0">Paste a headline, claim or website link to assess.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 h-100 bg-white">
+                  <div class="d-flex align-items-center mb-2"><i class="bi bi-gear fs-4 text-primary me-2"></i><strong>2. Automated checks</strong></div>
+                  <p class="small text-secondary mb-0">Domain signals, clickbait terms, impersonation and context patterns.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 h-100 bg-white">
+                  <div class="d-flex align-items-center mb-2"><i class="bi bi-clipboard-check fs-4 text-primary me-2"></i><strong>3. Verdict & confidence</strong></div>
+                  <p class="small text-secondary mb-0">A demo rating with explanations you can review and share.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded-3 h-100 bg-white">
+                  <div class="d-flex align-items-center mb-2"><i class="bi bi-share fs-4 text-primary me-2"></i><strong>4. Save & submit</strong></div>
+                  <p class="small text-secondary mb-0">Bookmark your checks or submit them for manual review.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Submit Claim -->
+    <section id="submit" class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <h2 class="fw-bold mb-3">Submit a claim for review</h2>
+          <form id="submitForm" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label for="claimTitle" class="form-label">Title or short summary</label>
+              <input type="text" class="form-control" id="claimTitle" required>
+              <div class="invalid-feedback">Please provide a short title.</div>
+            </div>
+            <div class="mb-3">
+              <label for="claimUrl" class="form-label">URL (optional)</label>
+              <input type="url" class="form-control" id="claimUrl" placeholder="https://...">
+            </div>
+            <div class="mb-3">
+              <label for="claimCategory" class="form-label">Category</label>
+              <select id="claimCategory" class="form-select" required>
+                <option value="" selected disabled>Choose...</option>
+                <option>Public news/story</option>
+                <option>Advert (product/service)</option>
+                <option>Registration portal</option>
+                <option>Government regulation/programme</option>
+                <option>Political information</option>
+                <option>Health/Education/Technology</option>
+              </select>
+              <div class="invalid-feedback">Please select a category.</div>
+            </div>
+            <div class="mb-3">
+              <label for="claimDetails" class="form-label">Details</label>
+              <textarea id="claimDetails" class="form-control" rows="4" required></textarea>
+              <div class="invalid-feedback">Please provide details.</div>
+            </div>
+            <button class="btn btn-primary" type="submit"><i class="bi bi-send"></i> Submit</button>
+          </form>
+        </div>
+        <div class="col-lg-6">
+          <div class="p-4 bg-white border rounded-3 shadow-sm">
+            <h3 class="h5 mb-3">Disclaimer</h3>
+            <p class="small text-secondary mb-2">This is a demonstration and uses heuristic checks. It does not constitute professional verification or legal advice.</p>
+            <p class="small text-secondary">For sensitive claims, cross-check multiple reputable sources, consult official statements, and review original data or documents.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="aboutCanvas" aria-labelledby="aboutCanvasLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="aboutCanvasLabel">About FACTCHECK.COM</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body small">
+        <p>FACTCHECK.COM is a platform established to check the factual accuracy of public news and stories, adverts for products and services, online registration portals, government regulations and programmes, political information as well as general information on health, education and technology.</p>
+        <p>We also help users identify and report fake content including wrong-context use of authentic material, imposter sites, fake sites, fake information, manipulated media, and parody content.</p>
+      </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalTitle">Fact-Check Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="modalVerdict" class="mb-2"></div>
+            <p id="modalSummary" class="mb-3"></p>
+            <h6 class="fw-bold">Evidence</h6>
+            <ul id="modalEvidence" class="small"></ul>
+            <hr />
+            <div class="small">
+              Source: <a id="modalSource" href="#" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-top py-4 mt-5">
+      <div class="container d-flex justify-content-between align-items-center">
+        <small class="text-secondary">© <span id="year"></span> FACTCHECK.COM Demo</small>
+        <div class="d-flex gap-3">
+          <a class="text-decoration-none small" href="#aboutCanvas" data-bs-toggle="offcanvas">About</a>
+          <a class="text-decoration-none small" href="#submit">Submit</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="submitToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <strong class="me-auto">Submission received</strong>
+          <small>Now</small>
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">
+          Thank you! Our team will review your claim.
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- App JS -->
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
